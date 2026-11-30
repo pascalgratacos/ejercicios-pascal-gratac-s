@@ -20,8 +20,17 @@
   <meta name="twitter:title" content="Emoción y dificultad" />
   <meta name="twitter:description" content="Dos ciudades, distintas formas de habitar." />
   <meta name="twitter:image" content="https://pascalgratacos.github.io/ejercicios-pascal-gratac-s/visualizacion-emocion-dificultad/portada-compartir.png" />
-  <!--<link rel="stylesheet" href="./style.css?v=final-correccion-06" />-->
-  <link rel="stylesheet" href="./style.css?v=chrome-test-02" />
+  <script>
+    // Chrome de escritorio: portada legible sin animación individual de letras.
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isChrome = /\bChrome\/\d+/i.test(ua) &&
+        !/\b(?:Edg|EdgA|EdgiOS|OPR|Opera|SamsungBrowser|Vivaldi|YaBrowser)\//i.test(ua) &&
+        !/\b(?:Android|Mobile|iPhone|iPad|iPod)\b/i.test(ua);
+      if (isChrome) document.documentElement.classList.add("chrome-static-title");
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css?v=chrome-title-fallback-17" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@1,400&amp;display=swap" />
   <style>
     .conditions-preview .preview-annotation {
@@ -160,6 +169,26 @@
   
     /* Mantiene las animaciones originales; solo pausa el fondo fuera de pantalla. */
     .animated-cover.cover-offscreen .cover-paths path { animation-play-state: paused; }
+      /* El título de respaldo contiene palabras completas, sin capas por letra. */
+    #inicio .cover-title .cover-static-line { display: none; }
+    @media (min-width: 761px) {
+      html.chrome-static-title #inicio .cover-title .cover-animated-line {
+        display: none !important;
+      }
+      html.chrome-static-title #inicio .cover-title .cover-static-line {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      html.chrome-static-title #inicio .cover-title .cover-static-line .cover-word {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -240,7 +269,7 @@
   </div>
   <div class="cover-content">
     <p class="eyebrow">Visualización de datos . Barrio Puerto, Valparaíso y Buenos Aires, Argentina</p>
-    <h1 class="cover-title" id="cover-title" aria-label="EMOCIÓN y DIFICULTAD"><span class="cover-line" aria-hidden="true"><span class="cover-word"><span class="cover-letter" style="--letter-delay:0.120s">E</span><span class="cover-letter" style="--letter-delay:0.165s">M</span><span class="cover-letter" style="--letter-delay:0.210s">O</span><span class="cover-letter" style="--letter-delay:0.255s">C</span><span class="cover-letter" style="--letter-delay:0.300s">I</span><span class="cover-letter" style="--letter-delay:0.345s">Ó</span><span class="cover-letter" style="--letter-delay:0.390s">N</span></span> <span class="cover-word cover-versus"><span class="cover-letter" style="--letter-delay:0.435s">y</span></span></span><span class="cover-line" aria-hidden="true"><span class="cover-word"><span class="cover-letter" style="--letter-delay:0.570s">D</span><span class="cover-letter" style="--letter-delay:0.615s">I</span><span class="cover-letter" style="--letter-delay:0.660s">F</span><span class="cover-letter" style="--letter-delay:0.705s">I</span><span class="cover-letter" style="--letter-delay:0.750s">C</span><span class="cover-letter" style="--letter-delay:0.795s">U</span><span class="cover-letter" style="--letter-delay:0.840s">L</span><span class="cover-letter" style="--letter-delay:0.885s">T</span><span class="cover-letter" style="--letter-delay:0.930s">A</span><span class="cover-letter" style="--letter-delay:0.975s">D</span></span></span></h1>
+    <h1 class="cover-title" id="cover-title" aria-label="EMOCIÓN y DIFICULTAD"><span class="cover-line cover-animated-line" aria-hidden="true"><span class="cover-word"><span class="cover-letter" style="--letter-delay:0.120s">E</span><span class="cover-letter" style="--letter-delay:0.165s">M</span><span class="cover-letter" style="--letter-delay:0.210s">O</span><span class="cover-letter" style="--letter-delay:0.255s">C</span><span class="cover-letter" style="--letter-delay:0.300s">I</span><span class="cover-letter" style="--letter-delay:0.345s">Ó</span><span class="cover-letter" style="--letter-delay:0.390s">N</span></span> <span class="cover-word cover-versus"><span class="cover-letter" style="--letter-delay:0.435s">y</span></span></span><span class="cover-line cover-animated-line" aria-hidden="true"><span class="cover-word"><span class="cover-letter" style="--letter-delay:0.570s">D</span><span class="cover-letter" style="--letter-delay:0.615s">I</span><span class="cover-letter" style="--letter-delay:0.660s">F</span><span class="cover-letter" style="--letter-delay:0.705s">I</span><span class="cover-letter" style="--letter-delay:0.750s">C</span><span class="cover-letter" style="--letter-delay:0.795s">U</span><span class="cover-letter" style="--letter-delay:0.840s">L</span><span class="cover-letter" style="--letter-delay:0.885s">T</span><span class="cover-letter" style="--letter-delay:0.930s">A</span><span class="cover-letter" style="--letter-delay:0.975s">D</span></span></span><span class="cover-line cover-static-line" aria-hidden="true"><span class="cover-word">EMOCIÓN</span> <span class="cover-word cover-versus">y</span></span><span class="cover-line cover-static-line" aria-hidden="true"><span class="cover-word">DIFICULTAD</span></span></h1>
     <a class="cover-scroll-arrow" href="#introduccion" aria-label="Desplazarse a la introducción"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>
