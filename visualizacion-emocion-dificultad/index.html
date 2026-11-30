@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Emoción y dificultad" />
   <meta name="twitter:description" content="Dos ciudades, distintas formas de habitar." />
   <meta name="twitter:image" content="https://pascalgratacos.github.io/ejercicios-pascal-gratac-s/visualizacion-emocion-dificultad/portada-compartir.png" />
-  <link rel="stylesheet" href="./style.css?v=final-correccion-06" />
+  <link rel="stylesheet" href="./style.css?v=final-compatible-15" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@1,400&amp;display=swap" />
   <style>
     .conditions-preview .preview-annotation {
@@ -159,6 +159,73 @@
   
     /* Mantiene las animaciones originales; solo pausa el fondo fuera de pantalla. */
     .animated-cover.cover-offscreen .cover-paths path { animation-play-state: paused; }
+  
+    /* Escritorio: evita capas independientes de composición por letra en Chromium.
+       El efecto escalonado se conserva mediante color y posición relativa,
+       con el texto final visible por defecto y sin retener capas al terminar. */
+    @media (min-width: 761px) {
+      .animated-cover .cover-background { z-index: 0; }
+      .animated-cover .cover-content { z-index: 1; }
+      .animated-cover .cover-paths path {
+        animation: none !important;
+        stroke-dasharray: .72 1;
+        stroke-dashoffset: 0;
+        opacity: .65;
+      }
+      .cover-title .cover-letter,
+      .closing-ready .closing-phrase .cover-letter,
+      .closing-ready.closing-visible .closing-phrase .cover-letter {
+        position: relative;
+        top: 0;
+        color: inherit;
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .cover-content .eyebrow, .cover-scroll-arrow {
+        opacity: 1;
+        animation: none;
+      }
+      .cover-title.letters-settled .cover-letter,
+      .closing-phrase.letters-settled .cover-letter {
+        display: inline;
+        position: static;
+        animation: none !important;
+        color: inherit !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+    @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+      .animated-cover .cover-paths-1 {
+        animation: desktop-curve-drift 20s ease-in-out infinite alternate;
+      }
+      .animated-cover .cover-paths-2 {
+        animation: desktop-curve-drift 25s ease-in-out infinite alternate-reverse;
+      }
+      .animated-cover.cover-offscreen .cover-paths {
+        animation-play-state: paused;
+      }
+      .cover-title:not(.letters-settled) .cover-letter,
+      .closing-ready.closing-visible .closing-phrase:not(.letters-settled) .cover-letter {
+        animation: desktop-letter-in .86s cubic-bezier(.16,1,.3,1) var(--letter-delay,0s) backwards;
+      }
+      .cover-content .eyebrow, .cover-scroll-arrow {
+        animation: desktop-caption-in .85s ease-out backwards;
+      }
+      @keyframes desktop-letter-in {
+        from { top: .55em; color: #506370; }
+        to { top: 0; color: inherit; }
+      }
+      @keyframes desktop-caption-in {
+        from { color: #506370; }
+        to { color: var(--muted); }
+      }
+      @keyframes desktop-curve-drift {
+        from { transform: translate3d(-1.8%, -1%, 0) scale(1.05); }
+        to { transform: translate3d(1.8%, 1%, 0) scale(1.05); }
+      }
+    }
   </style>
 </head>
 <body>
@@ -523,7 +590,7 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=final-correccion-04"></script>
+  <script src="./script.js?v=final-compatible-15"></script>
 
   <script>
   (function(){
@@ -673,6 +740,33 @@
       entries.forEach(entry=>entry.target.classList.toggle("cover-offscreen",!entry.isIntersecting));
     },{threshold:0});
     document.querySelectorAll(".animated-cover").forEach(el=>observer.observe(el));
+  })();
+  </script>
+
+  <script>
+  (function(){
+    const desktop=window.matchMedia("(min-width: 761px)");
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const title=document.getElementById("cover-title");
+    const footer=document.getElementById("cierre");
+    const phrase=document.getElementById("closing-title");
+    // Restablece texto normal después de la última letra, incluso si el navegador
+    // no entrega animationend (pestaña en segundo plano o render interrumpido).
+    function settle(el,ms){
+      if(!el||!desktop.matches||reduced.matches)return;
+      window.setTimeout(()=>{if(desktop.matches)el.classList.add("letters-settled");},ms);
+    }
+    settle(title,2100);
+    if(footer&&phrase&&"IntersectionObserver" in window){
+      const watcher=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(!entry.isIntersecting||!desktop.matches)continue;
+          settle(phrase,2400);
+          watcher.unobserve(footer);
+        }
+      },{threshold:.12});
+      watcher.observe(footer);
+    }
   })();
   </script>
 </body>
