@@ -11,6 +11,22 @@
       text-align: center;
       box-sizing: border-box;
       width: 100%;
+      max-width: 460px;
+      padding: 0 12px;
+      justify-self: center;
+    }
+    @media (min-width: 761px) {
+      .conditions-overview .conditions-preview {
+        max-width: 1220px;
+        grid-template-columns: minmax(0, 1.15fr) clamp(70px, 10vw, 145px) minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 760px) {
+      .conditions-preview .preview-annotation {
+        width: 94%;
+        max-width: 420px;
+        padding: 0;
+      }
     }
     .preview-annotation .preview-annotation-question {
       font-family: "Jost", Arial, sans-serif;
