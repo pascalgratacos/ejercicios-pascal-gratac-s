@@ -987,3 +987,7 @@ h1 span {
 .closing-summary .closing-reading{font-weight:400;}
 @media(max-width:760px){.closing-conclusion .conclusion-copy{font-size:14px;}}
 @media(prefers-reduced-motion:reduce){.closing-ready .conclusion-copy{opacity:1!important;transform:none!important;transition:none!important;}}
+
+#inicio .cover-paths path {
+  animation-play-state: paused !important;
+}
