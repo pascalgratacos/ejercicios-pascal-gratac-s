@@ -6,6 +6,30 @@
   <title>Emoción y dificultad</title>
   <meta name="description" content="Visualización interactiva de emocionalidad y dificultad física en Barrio Puerto de Valparaíso." />
   <link rel="stylesheet" href="./style.css?v=final-correccion-06" />
+  <style>
+    .conditions-preview .preview-annotation {
+      text-align: center;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .preview-annotation .preview-annotation-question {
+      font-family: "Jost", Arial, sans-serif;
+      font-size: clamp(16px, 1.4vw, 20px);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .045em;
+      line-height: 1.32;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .preview-annotation .preview-annotation-text {
+      font-family: "Manrope", Arial, sans-serif;
+      font-weight: 400;
+      text-align: center;
+      line-height: 1.75;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
   <header class="animated-cover" id="inicio" aria-labelledby="cover-title">
@@ -115,8 +139,8 @@
         <div class="preview-lens"><svg id="previewLensMap" class="preview-lens-map" viewBox="300 80 440 440" role="img" aria-label="Recorte vectorial del mapa de Cochrane con las capas reales de dificultad física y emociones"></svg></div>
         <svg class="preview-arrow" viewBox="0 0 160 92" fill="none" aria-hidden="true"><path d="M2 72Q90 72 148 16M135 19L148 16 145 29" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <figcaption class="preview-annotation">
-          <!-- Reemplazar por el texto definitivo de la anotación. -->
-          <p class="preview-annotation-text">Texto de apoyo por definir.</p>
+          <h3 class="preview-annotation-question">¿Y si los colores nos contaran historias opuestas?</h3>
+          <p class="preview-annotation-text">Una misma calle puede representar una dificultad física y, al mismo tiempo, despertar una emoción positiva.</p>
         </figcaption>
       </figure>
     </section>
