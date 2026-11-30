@@ -693,8 +693,27 @@ h1 span {
 .cover-title .cover-line {display:block;white-space:nowrap;font-size:1em;color:var(--ink);line-height:1.02;}
 .cover-title .cover-word {display:inline-block;white-space:nowrap;font-size:1em;color:inherit;}
 .cover-title .cover-versus {font-size:.56em;letter-spacing:-.02em;color:var(--muted);margin-left:.12em;}
-.cover-title .cover-letter {display:inline-block;font-size:1em;color:inherit;animation:cover-letter-in .86s cubic-bezier(.16,1,.3,1) var(--letter-delay,0s) both;}
-@keyframes cover-letter-in {from{opacity:0;transform:translateY(.78em)}to{opacity:1;transform:translateY(0)}}
+.cover-title .cover-letter {
+  display: inline-block;
+  font-size: 1em;
+  color: inherit;
+  opacity: 1;
+  transform: none;
+  animation: cover-letter-in .86s
+    cubic-bezier(.16,1,.3,1)
+    var(--letter-delay,0s) backwards;
+}
+
+@keyframes cover-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(.78em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes cover-fade {from{opacity:0}to{opacity:1}}
 .cover-enter {display:inline-flex; align-items:center; gap:22px; padding:16px 26px; color:var(--ink); text-decoration:none; border:1px solid rgba(244,237,223,.30); border-radius:12px; background:rgba(4,17,28,.74); font-family:"Manrope",Arial,sans-serif;font-size:14px;letter-spacing:.015em;font-weight:500;transition:background .25s ease,border-color .25s ease,transform .25s ease;animation:cover-fade 1s 1.05s both;}
 .cover-enter:hover {background:var(--surface-soft);border-color:var(--muted);transform:translateY(-2px);}
