@@ -960,3 +960,11 @@ h1 span {
  .conditions-detail-wrap .conditions-heading h2{font-size:clamp(11px,4.4vw,33px);}
 }
 @media(prefers-reduced-motion:reduce){.conditions-heading.closing-ready{opacity:1!important;transform:none!important;transition:none!important;}}
+
+/* Edición final: conclusión con la misma composición de la introducción. */
+.closing-conclusion .conclusion-copy{width:100%;max-width:760px;margin:0 auto;font-size:16px;line-height:1.9;text-align:left;}
+.closing-ready .conclusion-copy{opacity:0;transform:translateY(20px);}
+.closing-ready.closing-visible .conclusion-copy{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease;}
+.closing-summary .closing-reading{font-weight:400;}
+@media(max-width:760px){.closing-conclusion .conclusion-copy{font-size:14px;}}
+@media(prefers-reduced-motion:reduce){.closing-ready .conclusion-copy{opacity:1!important;transform:none!important;transition:none!important;}}
