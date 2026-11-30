@@ -157,56 +157,8 @@
       .closing-phrase { font-size: clamp(32px, 8vw, 49px); line-height: 1.17; text-wrap: balance; }
     }
   
-    /* Versión estable: movimiento ligero y contenido legible aun sin animaciones. */
-    html { scroll-behavior: auto; }
-    .cover-paths path { animation: none !important; stroke-dasharray: none; stroke-dashoffset: 0; }
-    .cover-background::after { pointer-events: none; }
-    .animated-cover .cover-paths { transform-origin: center; }
-    .animated-cover.motion-in-view .cover-paths-1 { animation: ambient-drift 20s ease-in-out infinite alternate; }
-    .animated-cover.motion-in-view .cover-paths-2 { animation: ambient-drift 25s ease-in-out infinite alternate-reverse; }
-    @keyframes ambient-drift { from { transform: translate3d(-1.5%, 0, 0) scale(1.04); } to { transform: translate3d(1.5%, 1%, 0) scale(1.04); } }
-    .cover-title .cover-letter, .cover-content .eyebrow, .cover-scroll-arrow,
-    .closing-ready .closing-phrase .cover-letter,
-    .closing-ready.closing-visible .closing-phrase .cover-letter {
-      opacity: 1 !important; transform: none !important; animation: none !important;
-    }
-    .cover-title { user-select: none; -webkit-user-select: none; }
-    .closing-ready .closing-heading, .closing-ready .closing-city,
-    .closing-ready .closing-condition, .closing-ready .closing-scale,
-    .closing-ready .conditions-preview, .closing-ready .conclusion-copy,
-    .conditions-heading.closing-ready, .closing-ready .summary-dots circle,
-    .closing-ready .summary-bar { opacity: 1; transform: none; }
-    .closing-ready.closing-visible .closing-heading,
-    .closing-ready.closing-visible .closing-city,
-    .closing-ready.closing-visible .closing-condition,
-    .closing-ready.closing-visible .conditions-preview,
-    .closing-ready.closing-visible .conclusion-copy,
-    .conditions-heading.closing-ready.closing-visible {
-      animation: readable-reveal .52s ease-out both;
-    }
-    .closing-ready.closing-visible .summary-dots circle { animation: none; opacity: 1; }
-    .closing-ready.closing-visible .summary-bar { transform: none; transition: none; }
-    @keyframes readable-reveal { from { opacity: .76; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
-    .conditions-scroll-panel .closing-condition.pillar-seen,
-    .conditions-scroll-panel .closing-statement.pillar-seen { animation: readable-reveal .6s ease-out both; }
-    .emotion-reveal-ready .emotion-point,
-    .emotion-reveal-ready.emotion-reveal-visible .emotion-point {
-      visibility: visible; opacity: 1; animation: none;
-    }
-    .emotion-reveal-ready.emotion-reveal-visible .emotion-layer { animation: readable-reveal .48s ease-out both; }
-    .difficulty-stack .stacked-line { animation: none !important; stroke-dasharray: none; stroke-dashoffset: 0; }
-    @media (prefers-reduced-motion: reduce) {
-      .animated-cover .cover-paths, .animated-cover.motion-in-view .cover-paths,
-      .closing-ready.closing-visible .closing-heading,
-      .closing-ready.closing-visible .closing-city,
-      .closing-ready.closing-visible .closing-condition,
-      .closing-ready.closing-visible .conditions-preview,
-      .closing-ready.closing-visible .conclusion-copy,
-      .conditions-heading.closing-ready.closing-visible,
-      .conditions-scroll-panel .closing-condition.pillar-seen,
-      .conditions-scroll-panel .closing-statement.pillar-seen,
-      .emotion-reveal-ready.emotion-reveal-visible .emotion-layer { animation: none !important; }
-    }
+    /* Mantiene las animaciones originales; solo pausa el fondo fuera de pantalla. */
+    .animated-cover.cover-offscreen .cover-paths path { animation-play-state: paused; }
   </style>
 </head>
 <body>
@@ -573,30 +525,88 @@
 
   <script src="./script.js?v=final-correccion-04"></script>
 
-    <script>
+  <script>
   (function(){
     if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
+    const observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
         if(!entry.isIntersecting)return;
         entry.target.classList.add("closing-visible");
         observer.unobserve(entry.target);
       });
-    },{threshold:0,rootMargin:"0px 0px -24px 0px"});
-    document.querySelectorAll("[data-closing-reveal]").forEach(section=>{
+    },{threshold:.12});
+    document.querySelectorAll("[data-closing-reveal]").forEach(function(section){
       section.classList.add("closing-ready");
       observer.observe(section);
     });
-    const pillars=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting)return;
-        entry.target.classList.add("pillar-seen");
-        pillars.unobserve(entry.target);
-      });
-    },{threshold:0,rootMargin:"0px 0px -30px 0px"});
-    document.querySelectorAll(".conditions-scroll-panel .closing-condition,.conditions-scroll-panel .closing-statement").forEach(el=>pillars.observe(el));
-    const ambient=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle("motion-in-view",entry.isIntersecting)),{threshold:0});
-    document.querySelectorAll(".animated-cover").forEach(el=>ambient.observe(el));
+  })();
+  </script>
+
+  <script>
+  (function(){
+    const section=document.getElementById("condiciones-detalle");
+    if(!section)return;
+    const panel=section.querySelector(".conditions-scroll-panel");
+    const cards=[...section.querySelectorAll(".closing-condition")];
+    const statement=section.querySelector(".closing-statement");
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide=window.matchMedia("(min-width: 761px)");
+    const clamp=(v)=>Math.max(0,Math.min(1,v));
+    const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+    let travel=0,frame=0,pinned=false;
+    function setReveal(el,value){
+      if(!el)return;
+      const p=smooth(value);
+      el.style.setProperty("--condition-opacity",p.toFixed(4));
+      el.style.setProperty("--condition-drop",((1-p)*-58).toFixed(2)+"px");
+    }
+    function naturalTop(el){
+      return el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue("--condition-drop"))||0);
+    }
+    function render(){
+      frame=0;
+      if(motion.matches)return;
+      const vh=window.innerHeight;
+      if(pinned){
+        const p=clamp(-section.getBoundingClientRect().top/travel);
+        cards.forEach((card,i)=>setReveal(card,(p-(.025+i*.245))/.22));
+        setReveal(statement,(p-.77)/.12);
+      }else{
+        // Primero leer todas las posiciones, después actualizar estilos.
+        const progress=cards.map(card=>(vh*.94-naturalTop(card))/(vh*.24));
+        const statementProgress=statement?(vh*.96-naturalTop(statement))/(vh*.18):0;
+        cards.forEach((card,i)=>setReveal(card,progress[i]));
+        if(statement)setReveal(statement,statementProgress);
+      }
+    }
+    function schedule(){if(!frame)frame=requestAnimationFrame(render);}
+    function layout(){
+      section.classList.remove("conditions-pinned");
+      section.style.removeProperty("--conditions-travel");
+      pinned=false;
+      if(motion.matches){
+        section.classList.remove("conditions-enhanced");
+        [...cards,statement].filter(Boolean).forEach(el=>{el.style.removeProperty("--condition-opacity");el.style.removeProperty("--condition-drop");});
+        return;
+      }
+      section.classList.add("conditions-enhanced");
+      if(wide.matches){
+        section.classList.add("conditions-pinned");
+        const vh=window.innerHeight;
+        if(panel.getBoundingClientRect().height<=vh+2){
+          travel=Math.max(760,Math.round(vh*1.35));
+          section.style.setProperty("--conditions-travel",travel+"px");
+          pinned=true;
+        }else section.classList.remove("conditions-pinned");
+      }
+      render();
+    }
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",layout,{passive:true});
+    if(motion.addEventListener)motion.addEventListener("change",layout);
+    else if(motion.addListener)motion.addListener(layout);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+    layout();
   })();
   </script>
 
@@ -653,6 +663,16 @@
     if(mobile.addEventListener)mobile.addEventListener("change",sync);
     else mobile.addListener(sync);
     sync();
+  })();
+  </script>
+
+  <script>
+  (function(){
+    if(!("IntersectionObserver" in window))return;
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>entry.target.classList.toggle("cover-offscreen",!entry.isIntersecting));
+    },{threshold:0});
+    document.querySelectorAll(".animated-cover").forEach(el=>observer.observe(el));
   })();
   </script>
 </body>
