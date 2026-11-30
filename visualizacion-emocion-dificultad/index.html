@@ -51,6 +51,96 @@
       line-height: 1.75;
       margin: 0;
     }
+  
+    /* Lectura móvil: mantiene la composición de escritorio intacta. */
+    .mobile-map-tools, .mobile-tip-close { display: none; }
+    @media (max-width: 760px) {
+      .page-shell { width: calc(100% - 32px); max-width: 620px; }
+      .animated-cover { padding: 42px 16px; }
+      .cover-title { font-size: clamp(32px, 12vw, 76px); }
+      .cover-content .eyebrow { font-size: 10px; line-height: 1.7; }
+      .project-intro { padding: 48px 0 34px; }
+      .project-intro .intro, .closing-conclusion .conclusion-copy {
+        font-size: 16px; line-height: 1.8;
+      }
+      .conditions-detail-wrap .conditions-heading h2 {
+        font-size: clamp(32px, 8vw, 48px);
+        white-space: normal; line-height: 1.12; text-wrap: balance;
+      }
+      .closing-heading > p:last-child { font-size: 15px; line-height: 1.75; }
+      .conditions-detail-wrap .closing-conditions { padding: 42px 0; }
+      .closing-triptych { gap: 36px; }
+      .closing-condition > p:last-child { font-size: 15px; max-width: 320px; }
+      .closing-condition h3 { font-size: 30px; }
+      .closing-statement { font-size: 25px; text-wrap: balance; }
+      .conditions-overview { padding: 36px 0 70px; }
+      .conditions-preview { width: 100%; max-width: 480px; }
+      .preview-lens { width: min(94%, 365px); }
+      .preview-arrow { width: 70px; margin: 14px auto; }
+      .conditions-preview .preview-annotation { width: 100%; max-width: 420px; padding: 0 4px; }
+      .preview-annotation .preview-annotation-question {
+        font-size: clamp(27px, 7.3vw, 35px); line-height: 1.35; margin-bottom: 24px;
+      }
+      .preview-annotation .preview-annotation-text { font-size: 15px; line-height: 1.75; }
+      .comparison-grid { row-gap: 42px; }
+      .comparison-grid .section-heading { margin-bottom: 16px; }
+      .comparison-grid .section-heading h2 { font-size: clamp(29px, 7vw, 39px); line-height: 1.13; text-wrap: balance; }
+      .comparison-instruction { font-size: 15px; line-height: 1.65; }
+      .comparison-grid .map-topline, .comparison-grid .coding-note { font-size: 11px; }
+      .comparison-grid .map-topline { padding: 12px; align-items: flex-start; }
+      .comparison-difficulty .control-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .comparison-difficulty .filter-group { width: 100%; flex: auto; gap: 0 14px; }
+      .comparison-grid .filter-link { font-size: 13px; min-height: 44px; padding: 8px 3px; }
+      .comparison-grid .control-label { font-size: 10px; }
+      .comparison-difficulty .emotion-toggle { margin: 0; align-self: flex-start; min-height: 46px; }
+      .mobile-map-tools {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 8px; padding: 8px 12px;
+        border-bottom: 1px solid var(--line); color: var(--muted);
+        font-size: 11px; line-height: 1.5;
+      }
+      .mobile-map-tools button, .mobile-tip-close {
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+        border-radius: 7px; min-height: 44px; padding: 8px 12px; font-size: 12px;
+        cursor: pointer;
+      }
+      .mobile-map-tools button[aria-pressed="true"] { border-color: var(--entusiasmo); }
+      .mobile-map-viewport { width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+      .mobile-map-viewport > svg {
+        display: block; width: 100% !important; height: auto !important;
+        min-height: 0 !important; aspect-ratio: 1200/824; max-width: none; overflow: hidden;
+      }
+      .mobile-map-viewport.is-zoomed > svg { width: max(700px, 190%) !important; }
+      .mobile-map-viewport.is-zoomed { scrollbar-color: var(--muted) var(--surface-deep); }
+      .mobile-map-viewport .emotion-hit { r: 22px; }
+      .mobile-map-viewport.is-zoomed .emotion-hit { r: 17px; }
+      .comparison-grid .map-stage .emotion-tooltip, .comparison-grid .map-stage .map-tooltip {
+        position: relative; top: auto !important; left: auto !important;
+        width: auto; max-width: none; margin: 10px; padding: 14px;
+        display: none; box-shadow: none; pointer-events: auto;
+      }
+      .comparison-grid .map-stage .emotion-tooltip.is-visible, .comparison-grid .map-stage .map-tooltip.is-visible { display: block; }
+      .mobile-tip-close { margin: 12px 0 0; }
+      .point-location, .point-meta, .point-note { font-size: 12px; }
+      .emotion-tooltip .point-comment, .map-tooltip .point-comment { font-size: 14px; line-height: 1.65; }
+      .shared-legend .emotion-legend, .shared-legend .difficulty-legend,
+      .shared-legend .emotion-behavior-note, .shared-legend-help { font-size: 12px; }
+      .shared-legend-method { font-size: 11px; }
+      .closing-comparison { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 430px; }
+      .closing-city + .closing-city { border-top: 1px solid var(--line); padding-top: 32px; }
+      .closing-city + .closing-city::before { display: none; }
+      .closing-city h3 { font-size: 34px; }
+      .closing-city .closing-overline { font-size: 11px; letter-spacing: .14em; }
+      .closing-stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .closing-stat { flex-direction: column; align-items: flex-start; gap: 5px; }
+      .closing-stat-key { font-size: 11px; min-height: 30px; }
+      .closing-stat strong { font-size: 24px; }
+      .closing-metric h4 { font-size: 14px; }
+      .closing-reading { font-size: 16px; line-height: 1.8; }
+      .closing-conclusion { min-height: auto; }
+      .closing-phrase { font-size: clamp(32px, 8vw, 49px); line-height: 1.17; text-wrap: balance; }
+    }
   </style>
 </head>
 <body>
@@ -496,6 +586,62 @@
     else if(motion.addListener)motion.addListener(layout);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
     layout();
+  })();
+  </script>
+
+  <script>
+  (function(){
+    const mobile=window.matchMedia("(max-width: 760px)");
+    const maps=[...document.querySelectorAll(".comparison-grid .map-stage")];
+    const controls=[];
+    function sync(){
+      for(const stage of maps){
+        const existing=controls.find(x=>x.stage===stage);
+        if(mobile.matches && !existing){
+          const svg=stage.querySelector("svg");
+          const tip=stage.querySelector(".emotion-tooltip,.map-tooltip");
+          if(!svg||!tip)continue;
+          const tools=document.createElement("div");tools.className="mobile-map-tools";
+          const hint=document.createElement("span");hint.textContent="Toca los elementos del mapa para ver su información.";
+          const zoom=document.createElement("button");zoom.type="button";zoom.textContent="Ampliar mapa";zoom.setAttribute("aria-pressed","false");
+          const viewport=document.createElement("div");viewport.className="mobile-map-viewport";viewport.setAttribute("role","region");viewport.setAttribute("aria-label","Mapa desplazable");
+          const close=document.createElement("button");close.type="button";close.className="mobile-tip-close";close.textContent="Cerrar ficha";
+          tools.append(hint,zoom);stage.insertBefore(tools,svg);stage.insertBefore(viewport,svg);viewport.append(svg);tip.append(close);
+          const hide=()=>{tip.classList.remove("is-visible");svg.querySelectorAll(".is-engaged").forEach(n=>n.classList.remove("is-engaged"));};
+          close.addEventListener("click",hide);
+          zoom.addEventListener("click",()=>{
+            const expanded=viewport.classList.toggle("is-zoomed");
+            zoom.setAttribute("aria-pressed",String(expanded));
+            zoom.textContent=expanded?"Ver mapa completo":"Ampliar mapa";
+            hint.textContent=expanded?"Desliza hacia los lados para explorar.":"Toca los elementos del mapa para ver su información.";
+            viewport.scrollLeft=expanded?(viewport.scrollWidth-viewport.clientWidth)/2:0;
+            hide();
+          });
+          const tap=e=>{
+            const group=e.target.closest(".emotion-point");
+            if(group){
+              const arg=svg.id.startsWith("arg");
+              const item=(arg?ARG_EMOTIONS:EMOTIONS).find(x=>String(x.id)===group.dataset.id);
+              if(item){
+                svg.querySelectorAll(".is-engaged").forEach(n=>n.classList.remove("is-engaged"));
+                group.classList.add("is-engaged");showPointTooltip(e,item,stage,tip);
+              }
+            }else if(!e.target.closest(".difficulty-stack"))hide();
+          };
+          svg.addEventListener("click",tap);
+          controls.push({stage,svg,tip,tools,viewport,close,tap});
+        }else if(!mobile.matches && existing){
+          existing.svg.removeEventListener("click",existing.tap);
+          stage.insertBefore(existing.svg,existing.viewport);
+          existing.viewport.remove();existing.tools.remove();existing.close.remove();
+          existing.tip.classList.remove("is-visible");
+          controls.splice(controls.indexOf(existing),1);
+        }
+      }
+    }
+    if(mobile.addEventListener)mobile.addEventListener("change",sync);
+    else mobile.addListener(sync);
+    sync();
   })();
   </script>
 </body>
